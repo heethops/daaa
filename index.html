@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>일기장</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 메인 화면 -->
+    <div id="main-screen" class="screen active">
+        <div class="main-container">
+            <!-- 왼쪽 사이드바 메뉴 -->
+            <aside class="sidebar">
+                <div class="menu-item active" data-section="diary">일기</div>
+                <div class="menu-item" data-section="song">노래</div>
+                <div class="menu-item" data-section="place">장소</div>
+                <div class="menu-item" data-section="food">음식</div>
+                <div class="menu-item" data-section="word">한마디</div>
+                <div class="menu-item" data-section="gratitude">감사</div>
+            </aside>
+
+            <!-- 중앙 캘린더 영역 -->
+            <main class="calendar-section">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="nav-btn" id="prev-month">‹</button>
+                        <h2 id="calendar-month-year"></h2>
+                        <button class="nav-btn" id="next-month">›</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+            </main>
+
+            <!-- 오른쪽 검색바 및 Todo -->
+            <aside class="right-sidebar">
+                <div class="search-section">
+                    <input type="text" id="main-search" class="search-bar" placeholder="검색" spellcheck="false">
+                    <div id="search-results" class="search-results"></div>
+                </div>
+
+                <div class="todo-section">
+                    <div class="todo-header">
+                        <button class="icon-btn" id="add-todo-btn">+</button>
+                        <h3>Todo</h3>
+                        <button class="icon-btn" id="view-completed-btn">-</button>
+                    </div>
+                    <div id="todo-list" class="todo-list"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- 섹션별 모아보기 화면 -->
+    <div id="section-screen" class="screen">
+        <div class="section-container">
+            <div class="section-header">
+                <button class="back-btn" id="back-to-main">← 메인</button>
+                <h2 id="section-title"></h2>
+            </div>
+            <div class="section-search">
+                <input type="text" id="section-search" class="search-bar" placeholder="검색..." spellcheck="false">
+            </div>
+            <div id="section-list" class="section-list"></div>
+        </div>
+    </div>
+
+    <!-- 일기장 상세 화면 -->
+    <div id="diary-screen" class="screen">
+        <div class="diary-container">
+            <div class="diary-header">
+                <span class="main-link" id="back-to-main-link">←</span>
+                <div class="diary-nav">
+                    <button class="nav-btn" id="undo-btn">‹</button>
+                    <button class="nav-btn" id="redo-btn">›</button>
+                    <span class="date-display" id="diary-date"></span>
+                </div>
+            </div>
+
+            <div class="diary-content">
+                <!-- 오늘의 일기 -->
+                <div class="diary-block full-width">
+                    <div class="block-header">
+                        <h3>오늘의 일기</h3>
+                        <button class="add-media-btn" data-section="diary">+</button>
+                    </div>
+                    <textarea class="diary-input" id="diary-text" placeholder="일기를 입력하세요..." data-section="diary" spellcheck="false"></textarea>
+                    <div class="media-container media-right" id="diary-media"></div>
+                </div>
+
+                <!-- 오늘의 노래 -->
+                <div class="diary-block">
+                    <div class="block-header">
+                        <h3>오늘의 노래</h3>
+                        <button class="add-media-btn" data-section="song">+</button>
+                    </div>
+                    <div class="media-container media-left" id="song-media"></div>
+                    <textarea class="diary-input" id="song-text" placeholder="노래를 입력하세요..." data-section="song" spellcheck="false"></textarea>
+                </div>
+
+                <!-- 오늘의 장소 -->
+                <div class="diary-block">
+                    <div class="block-header">
+                        <h3>오늘의 장소</h3>
+                        <button class="add-media-btn" data-section="place">+</button>
+                    </div>
+                    <textarea class="diary-input" id="place-text" placeholder="장소를 입력하세요..." data-section="place" spellcheck="false"></textarea>
+                    <div class="media-container media-right" id="place-media"></div>
+                </div>
+
+                <!-- 오늘의 음식 -->
+                <div class="diary-block">
+                    <div class="block-header">
+                        <h3>오늘의 음식</h3>
+                        <button class="add-media-btn" data-section="food">+</button>
+                    </div>
+                    <div class="media-container media-left" id="food-media"></div>
+                    <textarea class="diary-input" id="food-text" placeholder="음식을 입력하세요..." data-section="food" spellcheck="false"></textarea>
+                </div>
+
+                <!-- 오늘의 한마디 -->
+                <div class="diary-block">
+                    <div class="block-header">
+                        <h3>오늘의 한마디</h3>
+                        <button class="add-media-btn" data-section="word">+</button>
+                    </div>
+                    <textarea class="diary-input" id="word-text" placeholder="한마디를 입력하세요..." data-section="word" spellcheck="false"></textarea>
+                    <div class="media-container media-right" id="word-media"></div>
+                </div>
+
+                <!-- 오늘의 감사한 일 -->
+                <div class="diary-block full-width">
+                    <div class="block-header">
+                        <h3>오늘의 감사한 일</h3>
+                    </div>
+                    <textarea class="diary-input" id="gratitude-text" placeholder="감사한 일을 입력하세요..." data-section="gratitude" spellcheck="false"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달들 -->
+    <!-- Todo 추가/수정 모달 -->
+    <div id="todo-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="todo-modal-title">Todo 추가</h3>
+            <textarea id="todo-title-input" class="modal-input" placeholder="제목" rows="3" style="resize: none;" spellcheck="false"></textarea>
+            <div id="todo-mini-calendar" style="margin-bottom: 15px;"></div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="save-todo-btn">저장</button>
+                <button class="btn btn-secondary" id="cancel-todo-btn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 완료된 Todo 모달 -->
+    <div id="completed-modal" class="modal">
+        <div class="modal-content">
+            <h3>완료된 Todo</h3>
+            <input type="text" id="completed-search" class="modal-input" placeholder="검색..." spellcheck="false">
+            <div id="completed-list" class="completed-list"></div>
+            <button class="btn btn-secondary" id="close-completed-btn">닫기</button>
+        </div>
+    </div>
+
+    <!-- 미디어 추가 모달 -->
+    <div id="media-modal" class="modal">
+        <div class="modal-content">
+            <h3>미디어 추가</h3>
+            <input type="file" id="media-file-input" class="modal-input" accept="image/*" multiple style="margin-bottom: 10px;">
+            <div style="text-align: center; margin: 10px 0; color: #666;">또는</div>
+            
+            <!-- Spotify 검색 섹션 (노래 섹션에만 표시) -->
+            <div id="spotify-search-section" style="margin-bottom: 15px; display: none;">
+                <div style="display: flex; gap: 5px; margin-bottom: 10px; align-items: stretch;">
+                    <input type="text" id="spotify-search-input" class="modal-input" placeholder="스포티파이 검색..." style="flex: 1;" spellcheck="false">
+                    <button class="btn btn-primary" id="spotify-search-btn" style="white-space: nowrap; align-self: stretch; padding: 12px 20px;">검색</button>
+                </div>
+                <div id="spotify-results" style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 10px; display: none;"></div>
+            </div>
+            
+            <!-- 카카오맵 검색 섹션 (장소 섹션에만 표시) -->
+            <div id="kakao-map-search-section" style="margin-bottom: 15px; display: none;">
+                <div style="display: flex; gap: 5px; margin-bottom: 10px; align-items: stretch;">
+                    <input type="text" id="kakao-map-search-input" class="modal-input" placeholder="장소 검색..." style="flex: 1;" spellcheck="false">
+                    <button class="btn btn-primary" id="kakao-map-search-btn" style="white-space: nowrap; align-self: stretch; padding: 12px 20px;">검색</button>
+                </div>
+                <div id="kakao-map-results" style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 10px; display: none;"></div>
+            </div>
+            
+            <div id="url-divider" style="text-align: center; margin: 10px 0; color: #666; display: none;">또는</div>
+            <input type="text" id="media-url-input" class="modal-input" placeholder="이미지 URL" spellcheck="false">
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="save-media-btn">추가</button>
+                <button class="btn btn-secondary" id="cancel-media-btn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 미니 캘린더 모달 -->
+    <div id="mini-calendar-modal" class="modal">
+        <div class="modal-content mini-calendar-content">
+            <div class="mini-calendar-header">
+                <button class="nav-btn" id="mini-prev-month">‹</button>
+                <h4 id="mini-calendar-month-year"></h4>
+                <button class="nav-btn" id="mini-next-month">›</button>
+            </div>
+            <div class="mini-calendar-grid" id="mini-calendar-grid"></div>
+        </div>
+    </div>
+
+    <!-- 컨텍스트 메뉴 -->
+    <div id="context-menu" class="context-menu">
+        <div class="context-item" id="edit-todo">수정</div>
+        <div class="context-item" id="delete-todo">삭제</div>
+    </div>
+    
+    <!-- 완료된 투두 컨텍스트 메뉴 -->
+    <div id="completed-todo-context-menu" class="context-menu">
+        <div class="context-item" id="restore-todo">복원</div>
+        <div class="context-item" id="delete-completed-todo">삭제</div>
+    </div>
+    
+    <!-- 미디어 컨텍스트 메뉴 -->
+    <div id="media-context-menu" class="context-menu">
+        <div class="context-item" id="download-media">다운로드</div>
+        <div class="context-item" id="delete-media">삭제</div>
+    </div>
+
+    <!-- 이미지 확대 모달 -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content" style="max-width: 90vw; max-height: 90vh; padding: 0; background: transparent;">
+            <img id="modal-image" src="" alt="" style="max-width: 100%; max-height: 90vh; display: block; margin: 0 auto;">
+            <button id="close-image-modal" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 24px; cursor: pointer; z-index: 1000;">×</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
